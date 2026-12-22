@@ -1343,8 +1343,8 @@
             }
 
             const declaracoesParaIncluir = Array.from(todasDeclaracoes.values());
-            let currentPage = 1;
-            const pageNumbers = new Map();
+            // Identificador de cada declaração: o índice final usa a página REAL do PDF
+            const idDeclaracao = (index) => `declaracao_${index}`;
 
             const allPagesContent = declaracoesParaIncluir.map((decl, index) => {
                 let content = substituirPlaceholders(decl.content, dados);
@@ -1358,70 +1358,47 @@
                     decl.title === "DECLARAÇÃO DE TITULARIDADE DO TERRENO" &&
                     dados.espacosFisicos.length > 0) {
 
-                    const linhasPrimeiraPagina = 5;
-                    const linhasSegundaPagina = 15;
-                    const gruposEspacos = [];
-                    gruposEspacos.push(dados.espacosFisicos.slice(0, linhasPrimeiraPagina));
-                    if (dados.espacosFisicos.length > linhasPrimeiraPagina) {
-                        gruposEspacos.push(dados.espacosFisicos.slice(linhasPrimeiraPagina, linhasPrimeiraPagina + linhasSegundaPagina));
-                    }
-                    if (dados.espacosFisicos.length > linhasPrimeiraPagina + linhasSegundaPagina) {
-                        const linhasPorPaginaRestante = 20;
-                        for (let i = linhasPrimeiraPagina + linhasSegundaPagina; i < dados.espacosFisicos.length; i += linhasPorPaginaRestante) {
-                            gruposEspacos.push(dados.espacosFisicos.slice(i, i + linhasPorPaginaRestante));
-                        }
-                    }
-
-                    const partesTabela = gruposEspacos.map((grupo, grupoIndex) => {
-                        const isPrimeiraParte = grupoIndex === 0;
-                        return {
-                            stack: [
-                                ...(isPrimeiraParte ? [{
-                                    text: content.replace(/Informo que:\n\n- Nome do Espaço Físico:.*?(?=\n|$)/s, '').trim(),
-                                    alignment: 'justify', fontSize: 12, lineHeight: 1.15, margin: [0, 0, 0, 5]
-                                }] : []),
-                                {
-                                    table: {
-                                        widths: ['*', '*'],
-                                        body: [
-                                            [{ text: 'Nome do Espaço Físico', bold: true, fontSize: 10, fillColor: '#e6e6e6' },
-                                             { text: 'Endereço do Espaço Físico', bold: true, fontSize: 10, fillColor: '#e6e6e6' }],
-                                            ...grupo.map(espaco => [
-                                                { text: espaco.nome || '', fontSize: 10 },
-                                                { text: espaco.endereco || '', fontSize: 10 }
-                                            ])
-                                        ]
-                                    },
-                                    layout: {
-                                        hLineWidth: (i, node) => (i === 0 || i === node.table.body.length) ? 1 : 0.5,
-                                        vLineWidth: (i, node) => (i === 0 || i === node.table.widths.length) ? 1 : 0.5,
-                                        hLineColor: (i, node) => (i === 0 || i === node.table.body.length) ? '#003087' : '#cccccc',
-                                        vLineColor: (i, node) => (i === 0 || i === node.table.widths.length) ? '#003087' : '#cccccc',
-                                        paddingLeft: () => 5, paddingRight: () => 5, paddingTop: () => 3, paddingBottom: () => 3
-                                    },
-                                    margin: [0, 65, 0, 10],
-                                    pageBreak: !isPrimeiraParte ? 'before' : undefined
-                                }
+                    // Tabela única: o pdfmake quebra a página sozinho, sempre entre linhas
+                    // (dontBreakRows) e repetindo o cabeçalho na página seguinte (headerRows).
+                    const textoDeclaracao = {
+                        text: content.replace(/Informo que:\n\n- Nome do Espaço Físico:.*?(?=\n|$)/s, '').trim(),
+                        alignment: 'justify', fontSize: 12, lineHeight: 1.15, margin: [0, 0, 0, 5]
+                    };
+                    const tabelaEspacos = {
+                        table: {
+                            headerRows: 1,
+                            keepWithHeaderRows: 1,
+                            dontBreakRows: true,
+                            widths: ['*', '*'],
+                            body: [
+                                [{ text: 'Nome do Espaço Físico', bold: true, fontSize: 10, fillColor: '#e6e6e6' },
+                                 { text: 'Endereço do Espaço Físico', bold: true, fontSize: 10, fillColor: '#e6e6e6' }],
+                                ...dados.espacosFisicos.map(espaco => [
+                                    { text: espaco.nome || '', fontSize: 10 },
+                                    { text: espaco.endereco || '', fontSize: 10 }
+                                ])
                             ]
-                        };
-                    });
-
-                    pageNumbers.set(decl.title, currentPage);
-                    currentPage += gruposEspacos.length;
+                        },
+                        layout: {
+                            hLineWidth: (i, node) => (i === 0 || i === node.table.body.length) ? 1 : 0.5,
+                            vLineWidth: (i, node) => (i === 0 || i === node.table.widths.length) ? 1 : 0.5,
+                            hLineColor: (i, node) => (i === 0 || i === node.table.body.length) ? '#003087' : '#cccccc',
+                            vLineColor: (i, node) => (i === 0 || i === node.table.widths.length) ? '#003087' : '#cccccc',
+                            paddingLeft: () => 5, paddingRight: () => 5, paddingTop: () => 3, paddingBottom: () => 3
+                        },
+                        margin: [0, 15, 0, 10]
+                    };
 
                     return {
-                        margin: [defaults.leftRightMargin, layoutOptions.topMargin, defaults.leftRightMargin, bottomMargin],
                         stack: [
                             ...headerStack,
-                            { text: `\n${substituirPlaceholders(decl.title, dados)}`, style: 'header', alignment: 'center', margin: [0, 0, 0, 20] },
-                            ...partesTabela
+                            { id: idDeclaracao(index), text: substituirPlaceholders(decl.title, dados), style: 'header', alignment: 'center', margin: [0, 16, 0, 20] },
+                            textoDeclaracao,
+                            tabelaEspacos
                         ],
                         pageBreak: index < declaracoesParaIncluir.length - 1 ? 'after' : undefined
                     };
                 }
-
-                pageNumbers.set(decl.title, currentPage);
-                currentPage++;
 
                 const formattedContent = {
                     stack: content.split('\n\n').map(p => ({
@@ -1433,16 +1410,15 @@
 
                 return {
                     pageBreak: index < declaracoesParaIncluir.length - 1 ? 'after' : undefined,
-                    margin: [defaults.leftRightMargin, layoutOptions.topMargin, defaults.leftRightMargin, bottomMargin],
                     stack: [
                         ...headerStack,
-                        { text: `\n${substituirPlaceholders(decl.title, dados)}`, style: 'header', alignment: 'center', margin: [0, 0, 0, 20] },
+                        { id: idDeclaracao(index), text: substituirPlaceholders(decl.title, dados), style: 'header', alignment: 'center', margin: [0, 16, 0, 20] },
                         formattedContent
                     ]
                 };
             }).concat({
                 pageBreak: 'before',
-                margin: [defaults.leftRightMargin, 100, defaults.leftRightMargin, bottomMargin],
+                margin: [0, 100 - layoutOptions.topMargin, 0, 0],
                 stack: [
                     { text: (dados.entidade || '').toUpperCase(), bold: true, alignment: 'center', fontSize: 14, margin: [0, 0, 0, 5] },
                     { text: `${(dados.endereco || '').toUpperCase()} - ${(dados.municipio || '').toUpperCase()}/${(dados.uf || '').toUpperCase()} - CEP: ${dados.cep || ''}`, fontSize: 10, alignment: 'center', margin: [0, 0, 0, 8] },
@@ -1456,8 +1432,8 @@
                             body: [
                                 [{ text: 'Página', style: 'tableHeader' }, { text: '', style: 'tableHeader' }],
                                 ...declaracoesParaIncluir.map((decl, idx) => [
-                                    { text: `${pageNumbers.get(decl.title)}`, alignment: 'center', fontSize: 9, fillColor: idx % 2 === 0 ? '#F5F6F5' : '#FFFFFF' },
-                                    { text: ` ${substituirPlaceholders(decl.title, dados)}`, linkToPage: pageNumbers.get(decl.title), decoration: 'underline', color: '#003087', fontSize: 9, alignment: 'left', fillColor: idx % 2 === 0 ? '#F5F6F5' : '#FFFFFF' }
+                                    { pageReference: idDeclaracao(idx), alignment: 'center', fontSize: 9, fillColor: idx % 2 === 0 ? '#F5F6F5' : '#FFFFFF' },
+                                    { text: ` ${substituirPlaceholders(decl.title, dados)}`, linkToDestination: idDeclaracao(idx), decoration: 'underline', color: '#003087', fontSize: 9, alignment: 'left', fillColor: idx % 2 === 0 ? '#F5F6F5' : '#FFFFFF' }
                                 ])
                             ]
                         },
@@ -1481,7 +1457,9 @@
 
             const docDefinition = {
                 pageSize: 'A4',
-                pageMargins: [defaults.leftRightMargin, 0, defaults.leftRightMargin, bottomMargin],
+                // As margens ficam na PÁGINA (e não em cada bloco): assim continuam valendo
+                // quando uma declaração ou tabela passa para a página seguinte.
+                pageMargins: [defaults.leftRightMargin * 2, layoutOptions.topMargin, defaults.leftRightMargin * 2, bottomMargin],
                 background: letterheadImage ? { image: letterheadImage, width: 595.28, height: 841.89, absolutePosition: { x: 0, y: 0 }, opacity: 1.0 } : null,
                 footer: (currentPage, pageCount) => ({
                     margin: [40, 0, 40, 0],
