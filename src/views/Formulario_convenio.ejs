@@ -1351,7 +1351,7 @@
                 const headerStack = [
                     { text: (dados.entidade || 'Entidade não informada').toUpperCase(), bold: true, alignment: 'center', fontSize: 14, margin: [0, 15, 0, 5] },
                     { text: `${(dados.endereco || '').toUpperCase()} - ${(dados.municipio || '').toUpperCase()}/${(dados.uf || '').toUpperCase()} - CEP: ${dados.cep || ''}`, fontSize: 10, alignment: 'center', margin: [0, 0, 0, 8] },
-                    { canvas: [{ type: 'line', x1: 70, y1: 15, x2: 445, y2: 15, lineWidth: 0.5, lineColor: '#cccccc' }], margin: [0, 0, 0, 20] }
+                    { canvas: [{ type: 'line', x1: 30, y1: 15, x2: 405, y2: 15, lineWidth: 0.5, lineColor: '#cccccc' }], margin: [0, 0, 0, 20] }
                 ];
 
                 if (['00SL_emendas', '00SL_comissao'].includes(opcaoBase) &&
@@ -1422,7 +1422,7 @@
                 stack: [
                     { text: (dados.entidade || '').toUpperCase(), bold: true, alignment: 'center', fontSize: 14, margin: [0, 0, 0, 5] },
                     { text: `${(dados.endereco || '').toUpperCase()} - ${(dados.municipio || '').toUpperCase()}/${(dados.uf || '').toUpperCase()} - CEP: ${dados.cep || ''}`, fontSize: 10, alignment: 'center', margin: [0, 0, 0, 8] },
-                    { canvas: [{ type: 'line', x1: 70, y1: 15, x2: 445, y2: 15, lineWidth: 0.5, lineColor: '#cccccc' }], margin: [0, 0, 0, 20] },
+                    { canvas: [{ type: 'line', x1: 30, y1: 15, x2: 405, y2: 15, lineWidth: 0.5, lineColor: '#cccccc' }], margin: [0, 0, 0, 20] },
                     { text: 'DECLARAÇÕES REFERENCIAIS', style: 'header', alignment: 'center', margin: [0, 30, 0, 15] },
                     { text: 'Relação das declarações contidas neste documento, assinadas eletronicamente na presente página.', style: 'subheader', alignment: 'justify', margin: [0, 5, 0, 5] },
                     {
