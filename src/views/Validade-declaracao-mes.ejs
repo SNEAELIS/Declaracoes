@@ -233,7 +233,6 @@
             display: block; font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
         }
         label .req, .req { color: var(--danger); margin-left: 2px; white-space: nowrap; }
-        .opcional { font-weight: 500; font-size: .85rem; color: var(--text-muted); white-space: nowrap; }
         input[type="text"], select {
             width: 100%; height: 44px; padding: 0 14px;
             background: var(--surface); color: var(--text);
@@ -291,60 +290,6 @@
             width: 22px; height: 22px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; flex: 0 0 auto;
         }
         .checkbox-item label { margin: 0; font-weight: 500; font-size: .95rem; cursor: pointer; }
-
-        /* ===================== UPLOAD DE ANEXOS (PDF) ===================== */
-        .upload-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px; margin-top: 18px;
-        }
-        .upload-group { margin: 0; min-width: 0; }
-        .upload-title { display: block; font-size: .95rem; font-weight: 700; color: var(--text); }
-        .subitem {
-            display: inline-block; background: var(--accent); color: #fff;
-            font-size: .8rem; font-weight: 700; border-radius: 100px;
-            padding: 1px 10px; margin-right: 6px; vertical-align: 1px;
-        }
-        .dropzone {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-            margin: 12px 0 0; padding: 24px 16px; text-align: center; cursor: pointer;
-            border: 2px dashed var(--gray-40); border-radius: var(--radius);
-            background: var(--gray-2); font-weight: 500; font-size: .92rem;
-            transition: border-color .2s, background .2s;
-        }
-        .dropzone i { font-size: 1.8rem; color: var(--accent); margin-bottom: 4px; }
-        .dropzone small { color: var(--text-muted); font-size: .8rem; }
-        .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--blue-10); }
-        [data-theme="dark"] .dropzone:hover, [data-theme="dark"] .dropzone.dragover { background: rgba(90,139,221,.12); }
-        .sr-only:focus-visible + .dropzone { box-shadow: var(--focus); }
-        .form-group.invalid .dropzone { border-color: var(--danger); }
-
-        .file-preview {
-            display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px;
-            border: 1px solid var(--border); border-left: 4px solid var(--success);
-            border-radius: var(--radius); background: var(--surface);
-        }
-        .file-preview img {
-            width: 58px; max-height: 80px; object-fit: contain; flex: 0 0 auto;
-            border: 1px solid var(--border); background: #fff;
-        }
-        .file-preview .meta { flex: 1; min-width: 0; font-size: .86rem; }
-        .file-preview .meta strong { display: block; word-break: break-all; }
-        .file-preview .meta span { display: block; color: var(--text-muted); }
-        .file-preview .meta .ok { color: var(--success); font-weight: 600; }
-        .file-preview .acoes { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
-
-        .checkbox-item input[type="radio"] {
-            width: 22px; height: 22px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; flex: 0 0 auto;
-        }
-        .extras { margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--border); }
-        .upload-subtitle { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-        #anexosExtras { margin-top: 14px; }
-        #anexosExtras .upload-group {
-            margin-bottom: 16px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius);
-        }
-        .extra-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .extra-desc { margin-top: 12px; }
-        .extra-desc label { font-size: .85rem; margin-bottom: 6px; }
 
         .acoes-finais { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 
@@ -441,8 +386,6 @@
             .step-name { font-size: .72rem; }
             .step-counter { width: 38px; height: 38px; font-size: .95rem; }
             .stepper-wrapper::before, .stepper-progress { top: 18px; }
-            .file-preview { flex-wrap: wrap; }
-            .file-preview .acoes { flex-direction: row; width: 100%; }
             .button-bar .acoes-finais { flex-direction: column-reverse; width: 100%; }
             .download-list li { flex-wrap: wrap; }
             .download-list a.br-button { width: 100%; }
@@ -630,90 +573,11 @@
 
                 <!-- ETAPA 3 -->
                 <div id="aba3" class="tab">
-                    <section class="section" id="modoGeracaoSection">
-                        <h2>O que você quer gerar?</h2>
-                        <div class="checkbox-group" role="radiogroup" aria-label="Tipo de geração">
-                            <div class="checkbox-item">
-                                <input type="radio" name="modoGeracao" id="modoCompleto" value="completo" checked>
-                                <label for="modoCompleto">Declarações completas
-                                    <span class="field-hint">Gera todas as declarações aplicáveis e, quando exigido, o arquivo de anexos.</span>
-                                </label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="radio" name="modoGeracao" id="modoAnexos" value="anexos">
-                                <label for="modoAnexos">Somente o arquivo de anexos (complementação)
-                                    <span class="field-hint">Use quando a SNEAELIS pedir documentos que faltaram. Gera apenas o PDF de anexos com o que você enviar agora — as declarações não são refeitas.</span>
-                                </label>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="section" id="configuracoesSection">
+                    <section class="section">
                         <h2>Configuração das declarações</h2>
                         <p class="helper">Marque as opções que correspondem à realidade do seu município.</p>
                         <div class="checkbox-group" id="configuracoesGroup">
                             <!-- Preenchido dinamicamente conforme a origem do recurso -->
-                        </div>
-                    </section>
-
-                    <!-- ANEXOS DA DECLARAÇÃO DE PRECATÓRIOS (exibido quando NÃO houver certidões TJ/TRT/TRF) -->
-                    <section class="section" id="anexosPrecatoriosSection" aria-labelledby="anexosTitulo" hidden>
-                        <h2 id="anexosTitulo">Anexos da declaração de precatórios judiciais</h2>
-                        <p class="helper" id="anexosHelper">
-                            Como o município <strong>não apresentará</strong> as certidões do TJ, do TRT e do TRF, a Declaração de
-                            Regularidade no Pagamento de Precatórios Judiciais deve ser acompanhada do comprovante de remessa ao
-                            Tribunal de Contas (1.1, obrigatório). O comprovante de impossibilidade (1.2) é opcional
-                            (art. 29, inciso II, c/c § 6º, da Portaria Conjunta MGI/MF/CGU nº 33/2023).
-                        </p>
-
-                        <div class="br-message info" role="note">
-                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                            <div>
-                                <p><strong>Como preparar os arquivos</strong></p>
-                                <ul>
-                                    <li>Formato aceito: <strong>somente PDF (.pdf)</strong>. Fotos (JPG/PNG) e arquivos do Word devem ser convertidos antes — use “Imprimir &gt; Salvar como PDF” ou “Exportar como PDF”.</li>
-                                    <li>Limite por arquivo: <strong>10 MB</strong> e até <strong>20 páginas</strong>.</li>
-                                    <li>O PDF não pode estar protegido por senha e precisa estar legível (para digitalizações, use de 150 a 300 dpi).</li>
-                                    <li>Os anexos <strong>não entram no arquivo das declarações</strong>: eles são gerados em um <strong>terceiro PDF, separado</strong> (“Anexos_Declaração_de_Precatórios_Judiciais”), com página de índice e os subitens <strong>1.1</strong> e <strong>1.2</strong>.</li>
-                                    <li>Cada página do PDF enviado é inserida <strong>como imagem</strong> nesse arquivo de anexos, com o cabeçalho da entidade e a identificação do subitem.</li>
-                                    <li>Se a SNEAELIS pedir documentos depois, volte aqui, escolha <strong>“Somente o arquivo de anexos”</strong> no topo desta etapa e envie apenas o que falta.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="upload-grid">
-                            <div class="form-group upload-group" data-anexo="remessa">
-                                <span class="upload-title"><span class="subitem">1.1</span>Comprovante de remessa ao Tribunal de Contas <span class="req req-fixo" aria-hidden="true">*</span></span>
-                                <span class="field-hint">Protocolo, recibo ou e-mail de envio da declaração ao Tribunal de Contas competente (TCE/TCM), com a data visível.</span>
-                                <input type="file" id="anexoRemessa" class="sr-only" accept="application/pdf,.pdf" aria-describedby="erroAnexoRemessa">
-                                <label class="dropzone" for="anexoRemessa">
-                                    <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
-                                    <span><strong>Clique para selecionar</strong> ou arraste o PDF aqui</span>
-                                    <small>Somente .pdf, até 10 MB</small>
-                                </label>
-                                <div class="file-preview" hidden></div>
-                                <span class="error-message" id="erroAnexoRemessa" aria-live="polite"></span>
-                            </div>
-
-                            <div class="form-group upload-group" data-anexo="impossibilidade">
-                                <span class="upload-title"><span class="subitem">1.2</span>Comprovante de impossibilidade de emissão das certidões <span class="opcional">(opcional)</span></span>
-                                <span class="field-hint">Documento que comprove que as certidões do TJ, do TRT e/ou do TRF não puderam ser emitidas (tela de erro, resposta do tribunal, ofício etc.).</span>
-                                <input type="file" id="anexoImpossibilidade" class="sr-only" accept="application/pdf,.pdf" aria-describedby="erroAnexoImpossibilidade">
-                                <label class="dropzone" for="anexoImpossibilidade">
-                                    <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
-                                    <span><strong>Clique para selecionar</strong> ou arraste o PDF aqui</span>
-                                    <small>Somente .pdf, até 10 MB</small>
-                                </label>
-                                <div class="file-preview" hidden></div>
-                                <span class="error-message" id="erroAnexoImpossibilidade" aria-live="polite"></span>
-                            </div>
-                        </div>
-
-                        <div class="extras">
-                            <h3 class="upload-subtitle">Outros anexos (opcional)</h3>
-                            <span class="field-hint">Documentos adicionais pedidos pela SNEAELIS. Eles entram no mesmo arquivo de anexos, numerados a partir de 1.3.</span>
-                            <div id="anexosExtras"></div>
-                            <button type="button" class="br-button secondary small" id="addAnexoExtra"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar outro anexo</button>
                         </div>
                     </section>
 
@@ -776,8 +640,6 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-    <!-- pdf.js: lê o PDF anexado e converte cada página em imagem -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- JSZip: botão "Baixar todos (.zip)" -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
@@ -797,21 +659,11 @@
         const closePopupBtn = document.getElementById('closePopupBtn');
         const overlay = document.getElementById('overlay');
         const loadingMessage = document.getElementById('loadingMessage');
-        const anexosSection = document.getElementById('anexosPrecatoriosSection');
         const configuracoesGroupEl = document.getElementById('configuracoesGroup');
-        const configuracoesSection = document.getElementById('configuracoesSection');
-        const anexosHelper = document.getElementById('anexosHelper');
-        const gerarPDFBtn = document.getElementById('gerarPDFBtn');
         const baixarZipBtn = document.getElementById('baixarZipBtn');
         const reabrirArquivosBtn = document.getElementById('reabrirArquivosBtn');
-        const modoAnexosApenas = () => !!document.getElementById('modoAnexos')?.checked;
         const tabs = ['aba1', 'aba2', 'aba3'];
         let nomeEntidadeGlobal = '';
-
-        // pdf.js — worker do mesmo CDN/versão
-        if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        }
 
         const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -908,7 +760,6 @@
                     if (!validateInput(input)) isTabValid = false;
                 });
             }
-            if (tabId === 'aba3' && !validarAnexos()) isTabValid = false;
             const nextButton = tab.querySelector('.nav-button[data-next-tab]');
             if (nextButton) nextButton.disabled = !isTabValid;
             return isTabValid;
@@ -1113,314 +964,6 @@
             setTimeout(() => URL.revokeObjectURL(url), 15000);
         });
 
-        // =====================================================================
-        // ANEXOS EM PDF — comprovante de remessa e de impossibilidade
-        // Obrigatórios quando "Discricionário e Comissão" estiver marcado e o
-        // município NÃO apresentar as certidões do TJ, TRT e TRF.
-        // =====================================================================
-        const MAX_ANEXO_MB = 10;
-        const MAX_ANEXO_PAGINAS = 20;
-
-        const ANEXOS_PRECATORIOS = [
-            {
-                chave: 'remessa',
-                subnumero: '1.1',
-                obrigatorio: true,
-                inputId: 'anexoRemessa',
-                rotulo: 'Comprovante de remessa',
-                titulo: 'COMPROVANTE DE REMESSA DA DECLARAÇÃO AO TRIBUNAL DE CONTAS'
-            },
-            {
-                chave: 'impossibilidade',
-                subnumero: '1.2',
-                obrigatorio: false,
-                inputId: 'anexoImpossibilidade',
-                rotulo: 'Comprovante de impossibilidade',
-                titulo: 'COMPROVANTE DE IMPOSSIBILIDADE DE EMISSÃO DAS CERTIDÕES JUDICIAIS (TJ, TRT E TRF)'
-            }
-        ];
-
-        const anexosState = {}; // { remessa: { nomeArquivo, tamanho, paginas: [{dataUrl, width, height}] }, ... }
-
-        const precisaAnexosPrecatorios = () =>
-            !!document.getElementById('comissao')?.checked &&
-            !document.getElementById('apresentaraCertidoes')?.checked;
-
-        const grupoAnexo = (cfg) => document.querySelector(`.upload-group[data-anexo="${cfg.chave}"]`);
-
-        const definirErroAnexo = (cfg, mensagem) => {
-            const grupo = grupoAnexo(cfg);
-            grupo.classList.toggle('invalid', !!mensagem);
-            grupo.querySelector('.error-message').textContent = mensagem || '';
-        };
-
-        const formatarTamanho = (bytes) => bytes < 1024 * 1024
-            ? `${Math.max(1, Math.round(bytes / 1024))} KB`
-            : `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
-
-        const limparAnexo = (cfg) => {
-            delete anexosState[cfg.chave];
-            const grupo = grupoAnexo(cfg);
-            document.getElementById(cfg.inputId).value = '';
-            const preview = grupo.querySelector('.file-preview');
-            preview.innerHTML = '';
-            preview.hidden = true;
-            grupo.querySelector('.dropzone').hidden = false;
-        };
-
-        const exibirPreviewAnexo = (cfg) => {
-            const a = anexosState[cfg.chave];
-            const grupo = grupoAnexo(cfg);
-            const preview = grupo.querySelector('.file-preview');
-            const n = a.paginas.length;
-            preview.innerHTML = `
-                <img src="${a.paginas[0].dataUrl}" alt="Primeira página de ${escapeHtml(a.nomeArquivo)}">
-                <div class="meta">
-                    <strong>${escapeHtml(a.nomeArquivo)}</strong>
-                    <span>${n} ${n === 1 ? 'página' : 'páginas'}, ${formatarTamanho(a.tamanho)}</span>
-                    <span class="ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Será incluído no arquivo de anexos</span>
-                </div>
-                <div class="acoes">
-                    <button type="button" class="br-button secondary small" data-acao="substituir">Substituir</button>
-                    <button type="button" class="br-button secondary small" data-acao="remover">Remover</button>
-                </div>`;
-            preview.hidden = false;
-            grupo.querySelector('.dropzone').hidden = true;
-        };
-
-        // Converte cada página do PDF em imagem JPEG (≈150 dpi)
-        const renderizarPdfEmImagens = async (file) => {
-            const dados = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: dados }).promise;
-            try {
-                if (pdf.numPages < 1) {
-                    const e = new Error('PDF sem páginas'); e.code = 'SEM_PAGINAS'; throw e;
-                }
-                if (pdf.numPages > MAX_ANEXO_PAGINAS) {
-                    const e = new Error('Páginas demais'); e.code = 'EXCESSO_PAGINAS'; e.total = pdf.numPages; throw e;
-                }
-                const paginas = [];
-                for (let i = 1; i <= pdf.numPages; i++) {
-                    const page = await pdf.getPage(i);
-                    const base = page.getViewport({ scale: 1 });
-                    const scale = Math.min(2.5, 1600 / Math.max(base.width, base.height)); // ~140 dpi em A4
-                    const viewport = page.getViewport({ scale });
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.floor(viewport.width);
-                    canvas.height = Math.floor(viewport.height);
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    await page.render({ canvasContext: ctx, viewport }).promise;
-                    paginas.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.85), width: canvas.width, height: canvas.height });
-                    page.cleanup();
-                }
-                return paginas;
-            } finally {
-                pdf.destroy();
-            }
-        };
-
-        const mensagemErroPdf = (err) => {
-            if (err?.name === 'PasswordException') return 'Este PDF está protegido por senha. Remova a proteção e envie novamente.';
-            if (err?.code === 'EXCESSO_PAGINAS') return `O PDF tem ${err.total} páginas. O limite é ${MAX_ANEXO_PAGINAS} páginas por arquivo.`;
-            if (err?.code === 'SEM_PAGINAS') return 'O PDF está vazio. Envie um arquivo com ao menos uma página.';
-            if (err?.name === 'InvalidPDFException') return 'O arquivo não é um PDF válido ou está corrompido. Gere o PDF novamente e envie outra vez.';
-            return 'Não foi possível ler este PDF. Gere o arquivo novamente (“Salvar como PDF”) e envie outra vez.';
-        };
-
-        const processarArquivoAnexo = async (cfg, file) => {
-            definirErroAnexo(cfg, '');
-            if (!file) return;
-
-            const ehPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-            if (!ehPdf) {
-                limparAnexo(cfg);
-                definirErroAnexo(cfg, `Formato não aceito (“${file.name}”). Envie somente arquivo PDF (.pdf).`);
-                return;
-            }
-            if (file.size > MAX_ANEXO_MB * 1024 * 1024) {
-                limparAnexo(cfg);
-                definirErroAnexo(cfg, `O arquivo tem ${formatarTamanho(file.size)}. O limite é ${MAX_ANEXO_MB} MB; reduza ou comprima o PDF.`);
-                return;
-            }
-            if (typeof pdfjsLib === 'undefined') {
-                limparAnexo(cfg);
-                definirErroAnexo(cfg, 'O leitor de PDF não carregou. Verifique a conexão e recarregue a página.');
-                return;
-            }
-
-            toggleLoading(true, 'Lendo o PDF anexado...');
-            try {
-                const paginas = await renderizarPdfEmImagens(file);
-                anexosState[cfg.chave] = { nomeArquivo: file.name, tamanho: file.size, paginas };
-                exibirPreviewAnexo(cfg);
-            } catch (err) {
-                console.error('Erro ao ler PDF anexado:', err);
-                limparAnexo(cfg);
-                definirErroAnexo(cfg, mensagemErroPdf(err));
-            } finally {
-                toggleLoading(false);
-            }
-        };
-
-        // --- Liga upload, arrastar-e-soltar e botões de um slot de anexo ---
-        const vincularSlotAnexo = (cfg) => {
-            const input = document.getElementById(cfg.inputId);
-            const grupo = grupoAnexo(cfg);
-            const dropzone = grupo.querySelector('.dropzone');
-
-            input.addEventListener('change', () => processarArquivoAnexo(cfg, input.files?.[0]));
-
-            ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-                e.preventDefault();
-                dropzone.classList.add('dragover');
-            }));
-            ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-                e.preventDefault();
-                dropzone.classList.remove('dragover');
-            }));
-            dropzone.addEventListener('drop', (e) => {
-                const file = e.dataTransfer?.files?.[0];
-                if (file) processarArquivoAnexo(cfg, file);
-            });
-
-            grupo.addEventListener('click', (e) => {
-                const botao = e.target.closest('[data-acao]');
-                if (!botao) return;
-                if (botao.dataset.acao === 'remover') {
-                    limparAnexo(cfg);
-                    input.focus();
-                } else if (botao.dataset.acao === 'substituir') {
-                    input.click();
-                } else if (botao.dataset.acao === 'excluir') {
-                    excluirAnexoExtra(cfg);
-                }
-            });
-        };
-
-        ANEXOS_PRECATORIOS.forEach(vincularSlotAnexo);
-
-        // --- Anexos complementares (1.3, 1.4, ...) ---
-        let anexosExtras = [];
-        let contadorExtras = 0;
-        const todosSlots = () => [...ANEXOS_PRECATORIOS, ...anexosExtras];
-        const descricaoExtra = (cfg) => (document.getElementById(`${cfg.inputId}Desc`)?.value || '').trim().replace(/\s+/g, ' ');
-        const tituloSlot = (cfg) => cfg.extra ? (descricaoExtra(cfg).toUpperCase() || 'DOCUMENTO COMPLEMENTAR') : cfg.titulo;
-
-        const renumerarExtras = () => {
-            anexosExtras.forEach((cfg, i) => {
-                cfg.subnumero = `1.${i + 3}`;
-                cfg.rotulo = `Anexo ${cfg.subnumero}`;
-                const badge = grupoAnexo(cfg)?.querySelector('.subitem');
-                if (badge) badge.textContent = cfg.subnumero;
-            });
-        };
-
-        const adicionarAnexoExtra = () => {
-            contadorExtras++;
-            const cfg = { chave: `extra${contadorExtras}`, inputId: `anexoExtra${contadorExtras}`, extra: true, subnumero: '', rotulo: '' };
-            const div = document.createElement('div');
-            div.className = 'form-group upload-group';
-            div.dataset.anexo = cfg.chave;
-            div.innerHTML = `
-                <div class="extra-head">
-                    <span class="upload-title"><span class="subitem"></span>Anexo complementar</span>
-                    <button type="button" class="br-button secondary small" data-acao="excluir"><i class="fa-solid fa-trash" aria-hidden="true"></i> Excluir</button>
-                </div>
-                <div class="extra-desc">
-                    <label for="${cfg.inputId}Desc">Descrição do documento <span class="req" aria-hidden="true">*</span></label>
-                    <input type="text" id="${cfg.inputId}Desc" maxlength="150" placeholder="Ex.: Ofício nº 123/2026 – resposta do TJ">
-                </div>
-                <input type="file" id="${cfg.inputId}" class="sr-only" accept="application/pdf,.pdf">
-                <label class="dropzone" for="${cfg.inputId}">
-                    <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
-                    <span><strong>Clique para selecionar</strong> ou arraste o PDF aqui</span>
-                    <small>Somente .pdf, até 10 MB</small>
-                </label>
-                <div class="file-preview" hidden></div>
-                <span class="error-message" aria-live="polite"></span>`;
-            document.getElementById('anexosExtras').appendChild(div);
-            anexosExtras.push(cfg);
-            renumerarExtras();
-            vincularSlotAnexo(cfg);
-            document.getElementById(`${cfg.inputId}Desc`).addEventListener('input', () => {
-                if (anexosState[cfg.chave]) definirErroAnexo(cfg, '');
-            });
-            document.getElementById(`${cfg.inputId}Desc`).focus();
-        };
-
-        const excluirAnexoExtra = (cfg) => {
-            delete anexosState[cfg.chave];
-            grupoAnexo(cfg)?.remove();
-            anexosExtras = anexosExtras.filter(c => c !== cfg);
-            renumerarExtras();
-            document.getElementById('addAnexoExtra').focus();
-        };
-
-        document.getElementById('addAnexoExtra').addEventListener('click', adicionarAnexoExtra);
-
-        // Anexos com arquivo, na ordem 1.1, 1.2, 1.3...
-        const anexosSelecionados = () => todosSlots()
-            .filter(cfg => anexosState[cfg.chave])
-            .map(cfg => ({
-                subnumero: cfg.subnumero,
-                titulo: tituloSlot(cfg),
-                nomeArquivo: anexosState[cfg.chave].nomeArquivo,
-                paginas: anexosState[cfg.chave].paginas
-            }));
-
-        const validarAnexos = () => {
-            if (anexosSection.hidden) return true;
-            const modoAnexos = modoAnexosApenas();
-            let ok = true;
-            let primeiro = null;
-            const marcar = (cfg, msg) => {
-                definirErroAnexo(cfg, msg);
-                ok = false;
-                if (!primeiro) primeiro = grupoAnexo(cfg);
-            };
-
-            if (!modoAnexos) {
-                ANEXOS_PRECATORIOS.forEach(cfg => {
-                    if (cfg.obrigatorio && !anexosState[cfg.chave]) marcar(cfg, `Anexe o ${cfg.rotulo.toLowerCase()} em PDF para continuar.`);
-                });
-            }
-            anexosExtras.forEach(cfg => {
-                if (!anexosState[cfg.chave]) marcar(cfg, 'Anexe o PDF deste item ou clique em Excluir.');
-                else if (!descricaoExtra(cfg)) marcar(cfg, 'Informe a descrição do documento.');
-            });
-            if (modoAnexos && ok && !todosSlots().some(cfg => anexosState[cfg.chave])) {
-                marcar(ANEXOS_PRECATORIOS[0], 'Anexe ao menos um documento em PDF (1.1, 1.2 ou um anexo complementar).');
-            }
-            if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return ok;
-        };
-
-        const TEXTO_HELPER_COMPLETO = anexosHelper.innerHTML;
-        const TEXTO_HELPER_COMPLEMENTO = `Envie <strong>somente os documentos que estão faltando</strong>. Será gerado apenas o PDF de anexos, mantendo a numeração:
-            1.1 para o comprovante de remessa, 1.2 para o comprovante de impossibilidade e 1.3 em diante para documentos complementares.
-            As declarações não são geradas novamente.`;
-
-        const atualizarSecaoAnexos = () => {
-            const modoAnexos = modoAnexosApenas();
-            configuracoesSection.hidden = modoAnexos;
-            const mostrar = modoAnexos || precisaAnexosPrecatorios();
-            anexosSection.hidden = !mostrar;
-            document.querySelectorAll('.req-fixo').forEach(el => { el.hidden = modoAnexos; });
-            anexosHelper.innerHTML = modoAnexos ? TEXTO_HELPER_COMPLEMENTO : TEXTO_HELPER_COMPLETO;
-            gerarPDFBtn.innerHTML = modoAnexos
-                ? '<i class="fa-solid fa-paperclip" aria-hidden="true"></i> Gerar arquivo de anexos'
-                : '<i class="fa-solid fa-check" aria-hidden="true"></i> Gerar PDF';
-            todosSlots().forEach(cfg => definirErroAnexo(cfg, ''));
-        };
-
-        document.querySelectorAll('input[name="modoGeracao"]').forEach(r => r.addEventListener('change', atualizarSecaoAnexos));
-
-        configuracoesGroupEl.addEventListener('change', (e) => {
-            if (e.target.id === 'apresentaraCertidoes') atualizarSecaoAnexos();
-        });
-
         // --- Checkboxes da etapa 3 (preserva o que já estava marcado) ---
         const updateConfiguracoesCheckboxes = () => {
             const configuracoesGroup = configuracoesGroupEl;
@@ -1438,7 +981,6 @@
                 {
                     id: 'apresentaraCertidoes',
                     label: 'O Município apresentará as Certidões emitidas pelo Tribunal de Justiça (TJ), Tribunal Regional do Trabalho (TRT) e Tribunal Regional Federal (TRF)?',
-                    hint: 'Se não marcar, será gerada a Declaração de Regularidade no Pagamento de Precatórios Judiciais e você precisará anexar, em PDF, o comprovante de remessa ao Tribunal de Contas (obrigatório) e, se tiver, o comprovante de impossibilidade de emissão das certidões (opcional). Esses anexos serão gerados em um arquivo PDF separado.',
                     show: comissaoChecked
                 },
                 { id: 'ate65milHabitantes', label: 'O município possui até 65 mil habitantes?', show: comissaoChecked },
@@ -1457,7 +999,6 @@
                 }
             });
 
-            atualizarSecaoAnexos();
         };
 
         document.querySelectorAll('input[name="declaracaoTipo"]').forEach(checkbox => {
@@ -1486,7 +1027,6 @@
             img.src = url;
         });
 
-        // genero: 'f' (declarações) ou 'm' (anexos)
         function numToWords(num, genero = 'f') {
             const fem  = ['', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
             const masc = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
@@ -1621,26 +1161,7 @@
             return { stack: contentStack };
         };
 
-        // Página de anexo: cada página do PDF enviado vira uma imagem
-        const createAnexoPageContent = ({ anexo, subnumero, img, indicePagina, declaracao, dados }) => ({
-            pageBreak: 'before',
-            stack: [
-                ...cabecalhoEntidade(dados),
-                { text: `ANEXO ${subnumero} – ${anexo.titulo}`, style: 'header', alignment: 'center', margin: [0, 8, 0, 4] },
-                { text: `Vinculado à ${declaracao.title.split('\n')[0]}`, style: 'anexoInfo' },
-                { text: `Arquivo: ${anexo.nomeArquivo} – página ${indicePagina + 1} de ${anexo.paginas.length}`, style: 'anexoInfo', margin: [0, 0, 0, 8] },
-                {
-                    table: { widths: ['*'], body: [[{ image: img.dataUrl, fit: [499, 490], alignment: 'center' }]] },
-                    layout: {
-                        hLineWidth: () => 0.5, vLineWidth: () => 0.5,
-                        hLineColor: () => '#bbbbbb', vLineColor: () => '#bbbbbb',
-                        paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 4, paddingBottom: () => 4
-                    }
-                }
-            ]
-        });
-
-        const createLastPageContent = (indice, qtdDeclaracoes, qtdAnexos, dados) => {
+        const createLastPageContent = (indice, qtdDeclaracoes, dados) => {
             const corpoTabela = [
                 [
                     { text: 'Item', style: 'tableHeader' },
@@ -1652,11 +1173,11 @@
                         ? `${linha.paginaInicial}`
                         : `${linha.paginaInicial} a ${linha.paginaFinal}`;
                     return [
-                        { text: linha.numero, alignment: 'center', fontSize: 9, bold: !linha.anexo },
+                        { text: linha.numero, alignment: 'center', fontSize: 9, bold: true },
                         {
                             text: linha.titulo, linkToPage: linha.paginaInicial, decoration: 'underline',
-                            color: '#1351b4', fontSize: linha.anexo ? 8.5 : 9,
-                            margin: linha.anexo ? [14, 0, 0, 0] : [0, 0, 0, 0]
+                            color: '#1351b4', fontSize: 9,
+                            margin: [0, 0, 0, 0]
                         },
                         { text: paginas, alignment: 'center', fontSize: 9 }
                     ];
@@ -1666,10 +1187,6 @@
             const textoDecl = qtdDeclaracoes === 1
                 ? 'Por ser verdade, firmo o teor da declaração que compõe este arquivo'
                 : `Por ser verdade, firmo o teor das ${numToWords(qtdDeclaracoes)} (${qtdDeclaracoes}) declarações que compõem este arquivo`;
-            const textoAnexos = qtdAnexos === 0 ? ''
-                : qtdAnexos === 1
-                    ? ', acompanhada(s) de um (1) anexo nele incorporado'
-                    : `, acompanhada(s) de ${numToWords(qtdAnexos, 'm')} (${qtdAnexos}) anexos nele incorporados`;
 
             return {
                 pageBreak: 'before',
@@ -1677,9 +1194,7 @@
                     ...cabecalhoEntidade(dados),
                     { text: 'DECLARAÇÕES REFERENCIAIS', style: 'header', alignment: 'center', margin: [0, 15, 0, 15] },
                     {
-                        text: qtdAnexos
-                            ? 'Relação das declarações e dos anexos contidos neste documento, assinados eletronicamente na presente página.'
-                            : 'Relação das declarações contidas neste documento, assinadas eletronicamente na presente página.',
+                        text: 'Relação das declarações contidas neste documento, assinadas eletronicamente na presente página.',
                         style: 'subheader', margin: [0, 5, 0, 10]
                     },
                     {
@@ -1696,7 +1211,7 @@
                         },
                         margin: [0, 10, 0, 20]
                     },
-                    { text: `${textoDecl}${textoAnexos}:`, alignment: 'justify', fontSize: 11, margin: [0, 20, 0, 10] },
+                    { text: `${textoDecl}:`, alignment: 'justify', fontSize: 11, margin: [0, 20, 0, 10] },
                     blocoAssinatura(dados)
                 ]
             };
@@ -1705,8 +1220,7 @@
         const gerarPDFPrincipal = (declaracoes, dados, watermarkImage) => {
             return new Promise((resolve, reject) => {
                 try {
-                    const qtdAnexos = declaracoes.reduce((total, d) => total + (d.anexos?.length || 0), 0);
-                    const usarFolhaReferencial = declaracoes.length > 1 || qtdAnexos > 0;
+                    const usarFolhaReferencial = declaracoes.length > 1;
 
                     const conteudo = [];
                     const rodapes = [];   // rodapé de cada página física (exceto a folha de assinatura)
@@ -1718,27 +1232,16 @@
                         if (conteudo.length) bloco.pageBreak = 'before';
                         conteudo.push(bloco);
                         rodapes.push(decl.footer);
-                        indice.push({ numero, titulo: decl.title, paginaInicial: rodapes.length, paginaFinal: rodapes.length, anexo: false });
-
-                        (decl.anexos || []).forEach((anexo, j) => {
-                            const subnumero = `${numero}.${j + 1}`;
-                            const paginaInicial = rodapes.length + 1;
-                            anexo.paginas.forEach((img, k) => {
-                                conteudo.push(createAnexoPageContent({ anexo, subnumero, img, indicePagina: k, declaracao: decl, dados }));
-                                rodapes.push(`Anexo ${subnumero} da declaração do item ${numero} – página ${k + 1} de ${anexo.paginas.length} do arquivo enviado`);
-                            });
-                            indice.push({ numero: subnumero, titulo: `ANEXO ${subnumero} – ${anexo.titulo}`, paginaInicial, paginaFinal: rodapes.length, anexo: true });
-                        });
+                        indice.push({ numero, titulo: decl.title, paginaInicial: rodapes.length, paginaFinal: rodapes.length });
                     });
 
                     if (usarFolhaReferencial) {
-                        conteudo.push(createLastPageContent(indice, declaracoes.length, qtdAnexos, dados));
+                        conteudo.push(createLastPageContent(indice, declaracoes.length, dados));
                     }
 
                     const qtdDecl = declaracoes.length;
                     const textoRodapeFinal =
                         `Documento composto por ${qtdDecl} (${numToWords(qtdDecl)}) ${qtdDecl === 1 ? 'declaração' : 'declarações'}` +
-                        (qtdAnexos ? ` e ${qtdAnexos} (${numToWords(qtdAnexos, 'm')}) ${qtdAnexos === 1 ? 'anexo' : 'anexos'}` : '') +
                         ', assinado eletronicamente nesta página';
 
                     const docDefinition = {
@@ -1770,7 +1273,6 @@
                             subheader: { fontSize: 10, italics: true, color: '#333333' },
                             entityName: { bold: true, alignment: 'center', fontSize: 14, margin: [0, 0, 0, 2] },
                             entityAddress: { fontSize: 9, alignment: 'center', margin: [0, 0, 0, 5] },
-                            anexoInfo: { fontSize: 9, alignment: 'center', italics: true, color: '#555555' },
                             tableHeader: { fontSize: 10, bold: true, color: '#FFFFFF', fillColor: '#1351b4', alignment: 'center' }
                         },
                         defaultStyle: { font: 'Roboto', alignment: 'justify' }
@@ -1795,120 +1297,6 @@
             });
         };
 
-        // ===== 3º DOCUMENTO: ANEXOS DA DECLARAÇÃO DE PRECATÓRIOS (arquivo separado) =====
-        const TITULO_DECL_PRECATORIOS = 'DECLARAÇÃO DE REGULARIDADE NO PAGAMENTO DE PRECATÓRIOS JUDICIAIS';
-        const nomeArquivoAnexos = (dados, complementacao) =>
-            `${complementacao ? 'Anexos_Complementares' : 'Anexos'}_Declaração_de_Precatórios_Judiciais_${dados.nome.replace(/\s+/g, '_')}.pdf`;
-
-        const gerarPDFAnexos = (anexos, dados, watermarkImage, { complementacao = false } = {}) => {
-            return new Promise((resolve, reject) => {
-                try {
-                    const declaracao = { title: TITULO_DECL_PRECATORIOS };
-                    const conteudo = [];
-                    const rodapes = [complementacao
-                        ? 'Índice dos anexos complementares da Declaração de Regularidade no Pagamento de Precatórios Judiciais'
-                        : 'Índice dos anexos da Declaração de Regularidade no Pagamento de Precatórios Judiciais'];
-                    const indice = [];
-
-                    anexos.forEach((anexo) => {
-                        const paginaInicial = rodapes.length + 1;
-                        anexo.paginas.forEach((img, k) => {
-                            conteudo.push(createAnexoPageContent({ anexo, subnumero: anexo.subnumero, img, indicePagina: k, declaracao, dados }));
-                            rodapes.push(`Anexo ${anexo.subnumero} – página ${k + 1} de ${anexo.paginas.length} do arquivo enviado`);
-                        });
-                        indice.push({ subnumero: anexo.subnumero, titulo: anexo.titulo, nomeArquivo: anexo.nomeArquivo, paginaInicial, paginaFinal: rodapes.length });
-                    });
-
-                    const hoje = new Date().toLocaleDateString('pt-BR');
-                    const capa = {
-                        stack: [
-                            ...cabecalhoEntidade(dados),
-                            {
-                                text: complementacao
-                                    ? 'ANEXOS COMPLEMENTARES DA DECLARAÇÃO DE REGULARIDADE NO PAGAMENTO DE PRECATÓRIOS JUDICIAIS'
-                                    : 'ANEXOS DA DECLARAÇÃO DE REGULARIDADE NO PAGAMENTO DE PRECATÓRIOS JUDICIAIS',
-                                style: 'header', alignment: 'center', margin: [0, 15, 0, 6]
-                            },
-                            { text: 'ART. 29, INCISO II, C/C § 6º DA PORTARIA CONJUNTA MGI/MF/CGU Nº 33, DE 30 DE AGOSTO DE 2023', style: 'header', fontSize: 10, alignment: 'center', margin: [0, 0, 0, 18] },
-                            {
-                                text: complementacao
-                                    ? `Documentos encaminhados em complementação aos anexos da Declaração de Regularidade no Pagamento de Precatórios Judiciais (item 1 do arquivo de declarações), conforme solicitação da SNEAELIS/Ministério do Esporte. A numeração dos subitens segue a do arquivo de anexos original.`
-                                    : `Documentos que acompanham a Declaração de Regularidade no Pagamento de Precatórios Judiciais (item 1 do arquivo de declarações), apresentados em razão da impossibilidade de emissão das certidões do TJ, do TRT e do TRF, conforme o § 6º do art. 29 da referida Portaria Conjunta.`,
-                                fontSize: 11, alignment: 'justify', lineHeight: 1.15, margin: [0, 0, 0, 8]
-                            },
-                            { text: `Arquivo gerado em ${hoje}.`, fontSize: 9, italics: true, color: '#555555', margin: [0, 0, 0, 14] },
-                            {
-                                table: {
-                                    headerRows: 1,
-                                    widths: [34, '*', 50],
-                                    body: [
-                                        [
-                                            { text: 'Item', style: 'tableHeader' },
-                                            { text: 'Documento', style: 'tableHeader' },
-                                            { text: 'Página', style: 'tableHeader' }
-                                        ],
-                                        ...indice.map(l => [
-                                            { text: l.subnumero, alignment: 'center', fontSize: 9, bold: true },
-                                            {
-                                                stack: [
-                                                    { text: l.titulo, linkToPage: l.paginaInicial, decoration: 'underline', color: '#1351b4', fontSize: 9 },
-                                                    { text: `Arquivo enviado: ${l.nomeArquivo}`, fontSize: 8, italics: true, color: '#555555', margin: [0, 2, 0, 0] }
-                                                ]
-                                            },
-                                            { text: l.paginaInicial === l.paginaFinal ? `${l.paginaInicial}` : `${l.paginaInicial} a ${l.paginaFinal}`, alignment: 'center', fontSize: 9 }
-                                        ])
-                                    ]
-                                },
-                                layout: {
-                                    hLineWidth: (i, node) => (i === 0 || i === node.table.body.length) ? 1.5 : 0.5,
-                                    vLineWidth: () => 1,
-                                    hLineColor: () => '#1351b4',
-                                    vLineColor: () => '#1351b4',
-                                    paddingLeft: () => 5, paddingRight: () => 5, paddingTop: () => 3, paddingBottom: () => 3
-                                }
-                            }
-                        ]
-                    };
-                    conteudo.unshift(capa);
-
-                    const docDefinition = {
-                        pageSize: 'A4',
-                        pageMargins: [40, 80, 40, 80],
-                        background: () => watermarkImage ? { image: watermarkImage, width: 595.28, height: 841.89, absolutePosition: { x: 0, y: 0 } } : null,
-                        footer: (currentPage, pageCount) => ({
-                            margin: [40, 10, 40, 0],
-                            stack: [
-                                { canvas: [{ type: 'line', x1: 0, y1: 5, x2: 515, y2: 5, lineWidth: 0.5, lineColor: '#AAAAAA' }], margin: [0, 0, 0, 5] },
-                                {
-                                    columns: [
-                                        { text: rodapes[currentPage - 1] || '', alignment: 'left', fontSize: 8, color: '#555' },
-                                        { text: `Página ${currentPage} de ${pageCount}`, alignment: 'right', fontSize: 8, color: '#555', width: 'auto' }
-                                    ]
-                                }
-                            ]
-                        }),
-                        content: conteudo,
-                        styles: {
-                            header: { fontSize: 12, bold: true, color: '#0c326f' },
-                            entityName: { bold: true, alignment: 'center', fontSize: 14, margin: [0, 0, 0, 2] },
-                            entityAddress: { fontSize: 9, alignment: 'center', margin: [0, 0, 0, 5] },
-                            anexoInfo: { fontSize: 9, alignment: 'center', italics: true, color: '#555555' },
-                            tableHeader: { fontSize: 10, bold: true, color: '#FFFFFF', fillColor: '#1351b4', alignment: 'center' }
-                        },
-                        defaultStyle: { font: 'Roboto', alignment: 'justify' }
-                    };
-
-                    const nome = nomeArquivoAnexos(dados, complementacao);
-                    pdfMake.createPdf(docDefinition).getBlob(blob => resolve({ nome, blob }));
-                } catch (error) {
-                    reject(error);
-                }
-            });
-        };
-
-        const gerarPDFDeclaracaoSeparada = (declaracao, dados, watermarkImage) =>
-            gerarPDFPrincipal([declaracao], dados, watermarkImage);
-
         const processarGeracaoPDFs = async () => {
             try {
                 const dados = {
@@ -1929,43 +1317,34 @@
                     throw new Error('Informe o cargo do responsável na etapa "Responsável".');
                 }
 
-                const modoAnexos = modoAnexosApenas();
                 const nomeArq = dados.nome.replace(/\s+/g, '_');
 
                 const declaracoesParaArquivoPrincipal = [];
                 const declaracoesParaArquivoSeparado = [];
 
-                if (!modoAnexos) {
-                    const configuracoes = {
-                        possuiAreaGestora: document.getElementById('possuiAreaGestora')?.checked || false,
-                        apresentaraCertidoes: document.getElementById('apresentaraCertidoes')?.checked || false,
-                        ate65milHabitantes: document.getElementById('ate65milHabitantes')?.checked || false,
-                        regularPrecatorios: document.getElementById('regularPrecatorios')?.checked || false
-                    };
+                const configuracoes = {
+                    possuiAreaGestora: document.getElementById('possuiAreaGestora')?.checked || false,
+                    apresentaraCertidoes: document.getElementById('apresentaraCertidoes')?.checked || false,
+                    ate65milHabitantes: document.getElementById('ate65milHabitantes')?.checked || false,
+                    regularPrecatorios: document.getElementById('regularPrecatorios')?.checked || false
+                };
 
-                    const declaracaoTipos = Array.from(document.querySelectorAll('input[name="declaracaoTipo"]:checked')).map(cb => cb.value);
-                    if (declaracaoTipos.length === 0) {
-                        throw new Error('Nenhum tipo de declaração foi selecionado na etapa "Entidade".');
+                const declaracaoTipos = Array.from(document.querySelectorAll('input[name="declaracaoTipo"]:checked')).map(cb => cb.value);
+                if (declaracaoTipos.length === 0) {
+                    throw new Error('Nenhum tipo de declaração foi selecionado na etapa "Entidade".');
+                }
+
+                let todas = [];
+                declaracaoTipos.forEach(opcao => todas.push(...getDeclaracoes(opcao, dados, configuracoes)));
+                todas = [...new Map(todas.map(item => [item.id, item])).values()];
+
+                todas.forEach(decl => {
+                    if (decl.id === 'area_gestora_inexiste_taxa' || decl.id === 'area_gestora_existe_taxa') {
+                        declaracoesParaArquivoSeparado.push(decl);
+                    } else {
+                        declaracoesParaArquivoPrincipal.push(decl);
                     }
-
-                    let todas = [];
-                    declaracaoTipos.forEach(opcao => todas.push(...getDeclaracoes(opcao, dados, configuracoes)));
-                    todas = [...new Map(todas.map(item => [item.id, item])).values()];
-
-                    todas.forEach(decl => {
-                        if (decl.id === 'area_gestora_inexiste_taxa' || decl.id === 'area_gestora_existe_taxa') {
-                            declaracoesParaArquivoSeparado.push(decl);
-                        } else {
-                            declaracoesParaArquivoPrincipal.push(decl);
-                        }
-                    });
-                }
-
-                const exigeAnexos = modoAnexos || declaracoesParaArquivoPrincipal.some(d => d.id === 'precatorios_judiciais');
-                if (exigeAnexos && !validarAnexos()) {
-                    throw new Error('Verifique os anexos destacados em vermelho na etapa "Finalizar".');
-                }
-                const anexos = exigeAnexos ? anexosSelecionados() : [];
+                });
 
                 // Plano de arquivos (cada um gerado separadamente, sem download automático)
                 const plano = [];
@@ -1984,15 +1363,6 @@
                         gerar: (wm) => gerarPDFPrincipal([decl], dados, wm)
                     });
                 });
-                if (anexos.length > 0) {
-                    const totalPaginas = anexos.reduce((t, a) => t + a.paginas.length, 0);
-                    plano.push({
-                        nome: nomeArquivoAnexos(dados, modoAnexos),
-                        detalhe: `Anexos ${anexos.map(a => a.subnumero).join(', ')}: índice + ${totalPaginas} ${totalPaginas === 1 ? 'página' : 'páginas'} em imagem.`,
-                        gerar: (wm) => gerarPDFAnexos(anexos, dados, wm, { complementacao: modoAnexos })
-                    });
-                }
-
                 if (plano.length === 0) {
                     throw new Error('Nenhum documento a gerar. Verifique suas seleções e os dados inseridos.');
                 }
@@ -2043,10 +1413,10 @@
 
                 toggleLoading(false);
                 if (resultados.length) {
-                    mostrarResultados(resultados, `${modoAnexos ? 'Anexos_Complementares' : 'Declarações'}_${nomeArq}.zip`);
+                    mostrarResultados(resultados, `Declarações_${nomeArq}.zip`);
                 }
                 if (falhas.length) {
-                    alert(`Não foi possível gerar: ${falhas.join(', ')}. Tente novamente; se persistir, verifique os PDFs anexados.`);
+                    alert(`Não foi possível gerar: ${falhas.join(', ')}. Tente novamente.`);
                 }
 
             } catch (error) {
