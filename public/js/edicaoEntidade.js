@@ -3,10 +3,16 @@
 // Usado em: Atestado_Capacidade_Tecnica.ejs e Formulario_Documentacoes.ejs
 //
 // Sem clicar no botão, nada muda: os dados seguem como vieram da Receita.
-// A senha é conferida no servidor (rota /validar-senha-edicao).
+// A senha é conferida na própria página, pelo código SHA-256 dela.
+// Para trocar: gere o SHA-256 da nova senha e substitua HASH_SENHA.
 // =====================================================================
 (function () {
-    const URL_SENHA = '/forms/declaracoes/validar-senha-edicao';
+    const HASH_SENHA = '90820002f5c968b1c429039597edc0374a268ce02ec1a716753fd0bfaf1530b7';
+
+    async function sha256(texto) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     const CSS = `
         #edicaoEntidade { grid-column: 1 / -1; margin-top: 12px; }
@@ -150,13 +156,7 @@
         erro.textContent = '';
         botao.disabled = true;
         try {
-            const resp = await fetch(URL_SENHA, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ senha })
-            });
-            const dados = await resp.json();
-            if (!dados.ok) {
+            if (await sha256(senha) !== HASH_SENHA) {
                 erro.textContent = 'Senha incorreta.';
                 el('eeSenha').select();
                 return;
