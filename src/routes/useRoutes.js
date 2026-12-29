@@ -55,6 +55,14 @@ module.exports = ({ data, saveData }) => {
     res.redirect(`${BASE_PATH}/${form.path}`);
   });
 
+  // Senha para editar nome e endereço preenchidos pelo CNPJ
+  // (pode ser trocada pela variável de ambiente SENHA_EDICAO)
+  const SENHA_EDICAO = process.env.SENHA_EDICAO || 'Sneaelis2026';
+  router.post('/validar-senha-edicao', (req, res) => {
+    const ok = req.body?.senha === SENHA_EDICAO;
+    res.status(ok ? 200 : 401).json({ ok });
+  });
+
   router.get('/formulario-dirigente', (req, res) => {
     console.log('Tentando renderizar formulario-dirigente.ejs');
     res.render('formulario-dirigente', {

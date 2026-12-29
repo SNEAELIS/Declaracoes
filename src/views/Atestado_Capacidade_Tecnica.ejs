@@ -483,6 +483,8 @@
                     <label for="complemento">Complemento</label>
                     <input type="text" id="complemento" placeholder="Ex: Bloco A, Sala 01">
                 </div>
+                <!-- Botão "Editar nome e endereço" (com senha) -->
+                <div id="edicaoEntidade"></div>
             </div>
         </div>
 
@@ -673,6 +675,17 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+
+<!-- Edição de nome e endereço com senha -->
+<script src="/forms/declaracoes/public/js/edicaoEntidade.js?v=20261229"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    window.EdicaoEntidade?.iniciar({
+        campos: ['nomeEntidade', 'endereco'],
+        extras: ['cep', 'numero', 'complemento']
+    });
+});
+</script>
 
 <script>
 // ------------------------------------------------
@@ -1422,6 +1435,7 @@ async function fetchEntityData() {
 
     const cnpj = cnpjInput.value.replace(/\D/g, '');
     if (cnpj.length !== 14) return;
+    if (window.EdicaoEntidade?.liberadaPara(cnpj)) return; // não sobrescreve os dados editados
 
     nomeEntidade.value = 'Buscando dados...';
 
@@ -1492,6 +1506,8 @@ async function fetchAddressData() {
     const enderecoInput = document.getElementById('endereco');
     const cep = cepInput.value.replace(/\D/g, '');
 
+    if (window.EdicaoEntidade && !window.EdicaoEntidade.podeBuscarCep(cep)) return; // não sobrescreve o endereço editado
+
     if (cep.length !== 8) {
         enderecoInput.value = '';
         return;
@@ -1504,7 +1520,7 @@ async function fetchAddressData() {
             const d = p.normalizar(await fetchJsonComTimeout(p.url(cep), 6000));
             if (!d.cidade) throw new Error('resposta incompleta');
             enderecoInput.value = `${d.logradouro || ''}, ${d.bairro || ''}, ${d.cidade} - ${d.uf || ''}`;
-            enderecoInput.readOnly = true;
+            enderecoInput.readOnly = !window.EdicaoEntidade?.liberada;
             console.log(`CEP obtido via ${p.nome}`);
             document.getElementById('numero').focus();
             return;

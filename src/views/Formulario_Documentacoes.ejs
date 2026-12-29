@@ -907,6 +907,9 @@
                         </div>
                         <div></div>
                     </div>
+
+                    <!-- Botão "Editar nome e endereço" (com senha) -->
+                    <div id="edicaoEntidade"></div>
                 </div>
             </div>
 
@@ -1024,6 +1027,9 @@
     <!-- Script externo (preservado) -->
     <script src="/forms/declaracoes/public/js/Script/script.js?v=20261109"></script>
 
+    <!-- Edição de nome e endereço com senha -->
+    <script src="/forms/declaracoes/public/js/edicaoEntidade.js?v=20261229"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.pdfjsLib) {
@@ -1116,6 +1122,7 @@
                 input.value = value;
 
                 clearTimeout(cnpjDebounceTimer);
+                if (window.EdicaoEntidade?.liberadaPara(value)) return; // não sobrescreve os dados editados
                 if (value.length === 18) {
                     cnpjDebounceTimer = setTimeout(() => fetchEmpresaNome(value), 800);
                 } else {
@@ -1170,6 +1177,10 @@
                     spinner.style.display = 'none';
                 }
             }
+
+            window.EdicaoEntidade?.iniciar({
+                campos: ['entidade', 'endereco', 'municipio', 'uf']
+            });
 
             // ── CONSTANTES DE LAYOUT ──
             const cmToPoints = (cm) => cm * 28.3465;
